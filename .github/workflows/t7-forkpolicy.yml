@@ -1,0 +1,14 @@
+# Trial #7: what the repo asks before a fork's pull request runs workflows.
+name: t7-forkpolicy
+on: workflow_dispatch
+permissions: {}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.PASS_TOKEN }}
+        run: |
+          for p in actions/permissions actions/permissions/fork-pr-contributor-approval actions/permissions/workflow; do
+            echo "$p $(gh api "repos/$GITHUB_REPOSITORY/$p" 2>&1 | tr -d '\n')"
+          done
