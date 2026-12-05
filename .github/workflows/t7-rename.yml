@@ -11,8 +11,18 @@ jobs:
         run: |
           set -euo pipefail
           owner=${GITHUB_REPOSITORY%/*} name=${GITHUB_REPOSITORY#*/}
+          base=${name%-t7}
+          rename() { # from to
+            for i in $(seq 1 30); do
+              if gh api -X PATCH "repos/$owner/$1" -f name="$2" --jq '"renamed " + ([.id, .full_name, .node_id] | @tsv)'; then return 0; fi
+              sleep 10
+            done
+            return 1
+          }
           echo "before  $(gh api "repos/$owner/$name" --jq '[.id, .full_name, .node_id] | @tsv')"
-          gh api -X PATCH "repos/$owner/$name" -f name="$name-t7" --jq '"renamed " + ([.id, .full_name, .node_id] | @tsv)'
-          echo "old name answers $(gh api "repos/$owner/$name" --jq '[.id, .full_name] | @tsv')"
-          gh api -X PATCH "repos/$owner/$name-t7" -f name="$name" --jq '"back    " + ([.id, .full_name, .node_id] | @tsv)'
-          echo "OIDC sub would read repo:$owner@$GITHUB_REPOSITORY_OWNER_ID/<name>@$GITHUB_REPOSITORY_ID"
+          if [ "$name" = "$base" ]; then
+            rename "$base" "$base-t7"
+            echo "old name answers $(gh api "repos/$owner/$base" --jq '[.id, .full_name] | @tsv')"
+          fi
+          rename "$base-t7" "$base"
+          echo "after   $(gh api "repos/$owner/$base" --jq '[.id, .full_name, .node_id] | @tsv')"
