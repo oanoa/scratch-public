@@ -1,0 +1,18 @@
+# Trial #7: rename the repo and back; its id should not move.
+name: t7-rename
+on: workflow_dispatch
+permissions: {}
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.PASS_TOKEN }}
+        run: |
+          set -euo pipefail
+          owner=${GITHUB_REPOSITORY%/*} name=${GITHUB_REPOSITORY#*/}
+          echo "before  $(gh api "repos/$owner/$name" --jq '[.id, .full_name, .node_id] | @tsv')"
+          gh api -X PATCH "repos/$owner/$name" -f name="$name-t7" --jq '"renamed " + ([.id, .full_name, .node_id] | @tsv)'
+          echo "old name answers $(gh api "repos/$owner/$name" --jq '[.id, .full_name] | @tsv')"
+          gh api -X PATCH "repos/$owner/$name-t7" -f name="$name" --jq '"back    " + ([.id, .full_name, .node_id] | @tsv)'
+          echo "OIDC sub would read repo:$owner@$GITHUB_REPOSITORY_OWNER_ID/<name>@$GITHUB_REPOSITORY_ID"
