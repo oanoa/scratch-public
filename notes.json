@@ -1,0 +1,15 @@
+{
+ "case": "rename",
+ "part": "name",
+ "commit": "47752cefaae75024eed6f519be89f0a1f91f6ab9",
+ "steps": [
+  {
+   "step": "the repo has its own name",
+   "got": 200,
+   "wanted": 200,
+   "well": true
+  }
+ ],
+ "marks": [],
+ "done": true
+}
