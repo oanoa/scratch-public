@@ -1,0 +1,27 @@
+{
+ "case": "rename",
+ "part": "attach",
+ "commit": "47752cefaae75024eed6f519be89f0a1f91f6ab9",
+ "steps": [
+  {
+   "step": "a runner is let in",
+   "got": 201,
+   "wanted": 201,
+   "well": true
+  },
+  {
+   "step": "the runner ran its job",
+   "got": [
+    0,
+    true
+   ],
+   "wanted": [
+    0,
+    true
+   ],
+   "well": true
+  }
+ ],
+ "marks": [],
+ "done": true
+}
