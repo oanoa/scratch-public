@@ -1,0 +1,24 @@
+{
+ "case": "called",
+ "part": "work",
+ "commit": "d8216db3b2e88287db2d2dcfc5d959d2bb77db6e",
+ "steps": [
+  {
+   "step": "the vault: a run's token",
+   "got": "refused",
+   "wanted": "refused",
+   "well": true
+  },
+  {
+   "step": "the vault: a session's token",
+   "got": "refused",
+   "wanted": "refused",
+   "well": true
+  }
+ ],
+ "marks": [
+  "4e654b6d8707d3aa",
+  "4e654b6d8707d3aa"
+ ],
+ "done": true
+}
