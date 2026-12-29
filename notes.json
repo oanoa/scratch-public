@@ -1,0 +1,54 @@
+{
+ "case": "runner",
+ "part": "attach",
+ "commit": "d8216db3b2e88287db2d2dcfc5d959d2bb77db6e",
+ "steps": [
+  {
+   "step": "the vault: a job on GitHub's own machine",
+   "got": "refused",
+   "wanted": "refused",
+   "well": true
+  },
+  {
+   "step": "a rule that wants an approval",
+   "got": 201,
+   "wanted": 201,
+   "well": true
+  },
+  {
+   "step": "a runner is let in",
+   "got": 201,
+   "wanted": 201,
+   "well": true
+  },
+  {
+   "step": "the runner ran its job",
+   "got": [
+    0,
+    true
+   ],
+   "wanted": [
+    0,
+    true
+   ],
+   "well": true
+  },
+  {
+   "step": "the job that ended left a proof",
+   "got": true,
+   "wanted": true,
+   "well": true
+  },
+  {
+   "step": "the vault: a job that has ended",
+   "got": "refused",
+   "wanted": "refused",
+   "well": true
+  }
+ ],
+ "marks": [
+  "4e654b6d8707d3aa",
+  "4e654b6d8707d3aa"
+ ],
+ "done": true
+}
