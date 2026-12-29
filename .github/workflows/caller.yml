@@ -1,0 +1,19 @@
+name: trial, called
+
+# Another workflow that calls the runner's: the vault is to refuse its jobs.
+on:
+  push:
+    branches: [main]
+    paths: [trial/ask]
+
+permissions: {}
+
+jobs:
+  call:
+    uses: ./.github/workflows/24dev.yml
+    permissions:
+      actions: write
+      contents: write
+      id-token: write
+    secrets:
+      PASS_TOKEN: ${{ secrets.PASS_TOKEN }}

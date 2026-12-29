@@ -1,0 +1,48 @@
+name: trial
+
+# What stands in the scratch repos in the place of a host repo's runner (#15). The vault
+# takes a job by this file's name, so `there.py` puts it there under that, and
+# once more as `other.yml`, whose jobs it is to refuse.
+on:
+  push:
+    branches: [main]
+    paths: [trial/ask]
+  # So that a start by a token of the vault's is refused for its rights alone.
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  # GitHub's own machine. It starts the runner that `work` waits for, and stays until
+  # that has ended.
+  attach:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: write # ends the run if no runner comes
+      contents: write # the notes, on a branch of their own
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: python3 trial/job.py attach
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PASS_TOKEN: ${{ secrets.PASS_TOKEN }}
+          WORKFLOW_REF: ${{ github.workflow_ref }}
+
+  work:
+    if: github.event_name == 'push'
+    runs-on: trial-${{ github.run_id }}-${{ github.run_attempt }}
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: python3 trial/job.py work
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          WORKFLOW_REF: ${{ github.workflow_ref }}
