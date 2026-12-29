@@ -27,7 +27,7 @@ from acts import HELD, Acts
 from base import KEYS, PRIVATE, RUN, SESSION, Job, github, web
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Callable, Mapping
 
 # By this `attach` knows that `work` began, and in it that leaves a proof as it ends.
 LEFT = Path("/tmp/trial-left")  # noqa: S108 — a machine for these two jobs alone
@@ -170,8 +170,13 @@ def main(part: str, env: Mapping[str, str]) -> None:
     job = Job(part, env)
     if part == "work":
         LEFT.touch(mode=0o600)
+    noted(job, {"attach": attach, "work": work, "end": end}[part])
+
+
+def noted(job: Job, does: Callable[[Job], None]) -> None:
+    """Have a job do its part, and keep what it noted however it ended."""
     try:
-        {"attach": attach, "work": work, "end": end}[part](job)
+        does(job)
         job.done = True
     except Exception as error:  # noqa: BLE001 — what broke is a note as well
         # Without what it said, which may quote a token.

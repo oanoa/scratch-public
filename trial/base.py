@@ -26,6 +26,8 @@ OTHER = {PRIVATE: PUBLIC, PUBLIC: PRIVATE}
 IDS, OWNER = {PRIVATE: 1485134080, PUBLIC: 1485134142}, 47183162
 # The Desk's key to each of them, by its name at GitHub.
 KEYS = "24dev trial, vault#15"
+AGENT = {"User-Agent": "24dev-trial"}
+API, MOVED = "https://api.github.com/", (301, 307, 308)
 RUN, SESSION = "24dev-vault-run", "24dev-vault-session"
 EMPTY = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 # What each kind's answer has to list, as `docs/token.md` says.
@@ -104,10 +106,15 @@ def github(token: str, method: str, path: str, form: object = None) -> Answer:
     headers = {
         "Accept": "application/vnd.github+json",
         "Authorization": f"Bearer {token}",
-        "User-Agent": "24dev-trial",
+        **AGENT,
     }
     body = None if form is None else json.dumps(form).encode()
-    return web(method, f"https://api.github.com/{path}", headers, body)
+    came = web(method, f"{API}{path}", headers, body)
+    # So it answers who asks for a repo by the name that it had before, or has no more.
+    to = came.headers.get("location", "")
+    if came.status in MOVED and to.startswith(API):
+        came = web(method, to, headers, body)
+    return came
 
 
 class Job:
@@ -118,7 +125,10 @@ class Job:
         self.part, self.env = part, env
         self.repo, self.run = env["GITHUB_REPOSITORY"], env["GITHUB_RUN_ID"]
         self.attempt = env["GITHUB_RUN_ATTEMPT"]
-        self.other = OTHER[self.repo]
+        # By its number, as it has another name for a while in one of the later runs.
+        self.number = int(env["GITHUB_REPOSITORY_ID"])
+        self.own = next(name for name, one in IDS.items() if one == self.number)
+        self.other = OTHER[self.own]
         self.case = case_of(env["WORKFLOW_REF"])
         self.vault = Path("trial/address").read_text().strip()
         self.steps: list[dict[str, Any]] = []
@@ -186,6 +196,8 @@ class Job:
         came = self.ask(proof)
         if self.note(f"the vault: {step}", came.of_vault, "refused"):
             self.marks.append(came.mark)
+        elif came.of_vault == "a token":
+            github(str(came.said["token"]), "DELETE", "installation/token")
 
     def token(self, kind: str, step: str) -> str:
         """Get a token of a *kind*, asking as often as a runner would."""
@@ -211,4 +223,11 @@ def case_of(workflow: str) -> str:
     name = path.rsplit("/", 1)[1]
     if name == "24dev.yml":
         return "runner" if branch == "refs/heads/main" else "copy"
-    return {"other.yml": "other", "caller.yml": "called", "end.yml": "end"}[name]
+    names = {
+        "other": "other",
+        "caller": "called",
+        "end": "end",
+        "again": "again",
+        "probe": "probe",
+    }
+    return names[name.removesuffix(".yml")]

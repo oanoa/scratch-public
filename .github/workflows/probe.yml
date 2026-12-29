@@ -1,0 +1,27 @@
+name: trial, a silent address
+
+# Four machines of GitHub's, each at an address of its own. `after.py probe` starts them,
+# once and never again.
+on:
+  push:
+    branches: [main]
+    paths: [trial/probe]
+
+permissions: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: { silent: [315, 330, 345, 360] }
+    permissions:
+      contents: write # the notes, on a branch of their own
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: python3 trial/probe.py ${{ matrix.silent }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          WORKFLOW_REF: ${{ github.workflow_ref }}
