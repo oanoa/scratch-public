@@ -1,0 +1,27 @@
+{
+ "case": "copy",
+ "part": "attach",
+ "commit": "4eeb74360afa70f21011107a7cc90efb066d18a3",
+ "steps": [
+  {
+   "step": "a runner is let in",
+   "got": 201,
+   "wanted": 201,
+   "well": true
+  },
+  {
+   "step": "the runner ran its job",
+   "got": [
+    0,
+    true
+   ],
+   "wanted": [
+    0,
+    true
+   ],
+   "well": true
+  }
+ ],
+ "marks": [],
+ "done": true
+}
