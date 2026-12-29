@@ -1,0 +1,77 @@
+{
+ "case": "rename",
+ "part": "renamed",
+ "commit": "47752cefaae75024eed6f519be89f0a1f91f6ab9",
+ "steps": [
+  {
+   "step": "the vault: a run's token, before the repo's new name",
+   "got": "a token",
+   "wanted": "a token",
+   "well": true
+  },
+  {
+   "step": "the vault: a run's token, before the repo's new name, its rights",
+   "got": {
+    "actions": "read",
+    "checks": "write",
+    "contents": "write",
+    "issues": "write",
+    "metadata": "read",
+    "pull_requests": "write",
+    "statuses": "read"
+   },
+   "wanted": {
+    "actions": "read",
+    "metadata": "read",
+    "statuses": "read",
+    "issues": "write",
+    "pull_requests": "write",
+    "checks": "write",
+    "contents": "write"
+   },
+   "well": true
+  },
+  {
+   "step": "the proof's `repository` has",
+   "got": "the old one"
+  },
+  {
+   "step": "the proof's `workflow_ref` has",
+   "got": "the old one"
+  },
+  {
+   "step": "the proof's `job_workflow_ref` has",
+   "got": "the old one"
+  },
+  {
+   "step": "the vault: a run's token, with the repo's new name",
+   "got": "a token",
+   "wanted": "a token",
+   "well": true
+  },
+  {
+   "step": "the vault: a run's token, with the repo's new name, its rights",
+   "got": {
+    "actions": "read",
+    "checks": "write",
+    "contents": "write",
+    "issues": "write",
+    "metadata": "read",
+    "pull_requests": "write",
+    "statuses": "read"
+   },
+   "wanted": {
+    "actions": "read",
+    "metadata": "read",
+    "statuses": "read",
+    "issues": "write",
+    "pull_requests": "write",
+    "checks": "write",
+    "contents": "write"
+   },
+   "well": true
+  }
+ ],
+ "marks": [],
+ "done": false
+}
