@@ -1,0 +1,498 @@
+{
+ "case": "runner",
+ "part": "work",
+ "commit": "d8216db3b2e88287db2d2dcfc5d959d2bb77db6e",
+ "steps": [
+  {
+   "step": "the vault: no proof",
+   "got": "refused",
+   "wanted": "refused",
+   "well": true
+  },
+  {
+   "step": "the vault: a proof for the audience of before",
+   "got": "refused",
+   "wanted": "refused",
+   "well": true
+  },
+  {
+   "step": "the vault: no proof, and no hash of the empty body",
+   "got": "refused"
+  },
+  {
+   "step": "the vault: a GET",
+   "got": "refused"
+  },
+  {
+   "step": "the vault: a run's token",
+   "got": "a token",
+   "wanted": "a token",
+   "well": true
+  },
+  {
+   "step": "the vault: a run's token, its rights",
+   "got": {
+    "actions": "read",
+    "checks": "write",
+    "contents": "write",
+    "issues": "write",
+    "metadata": "read",
+    "pull_requests": "write",
+    "statuses": "read"
+   },
+   "wanted": {
+    "actions": "read",
+    "metadata": "read",
+    "statuses": "read",
+    "issues": "write",
+    "pull_requests": "write",
+    "checks": "write",
+    "contents": "write"
+   },
+   "well": true
+  },
+  {
+   "step": "the vault: a session's token",
+   "got": "a token",
+   "wanted": "a token",
+   "well": true
+  },
+  {
+   "step": "the vault: a session's token, its rights",
+   "got": {
+    "actions": "read",
+    "checks": "read",
+    "contents": "read",
+    "issues": "write",
+    "metadata": "read",
+    "pull_requests": "write",
+    "statuses": "read"
+   },
+   "wanted": {
+    "actions": "read",
+    "metadata": "read",
+    "statuses": "read",
+    "issues": "write",
+    "pull_requests": "write",
+    "checks": "read",
+    "contents": "read"
+   },
+   "well": true
+  },
+  {
+   "step": "run: pushes a branch",
+   "got": "pushed",
+   "wanted": "pushed",
+   "well": true
+  },
+  {
+   "step": "run: pushes a branch with a change, one",
+   "got": "pushed",
+   "wanted": "pushed",
+   "well": true
+  },
+  {
+   "step": "run: pushes a branch with a change, two",
+   "got": "pushed",
+   "wanted": "pushed",
+   "well": true
+  },
+  {
+   "step": "run: opens a pull request",
+   "got": 201,
+   "wanted": 201,
+   "well": true
+  },
+  {
+   "step": "run: comments",
+   "got": 201,
+   "wanted": 201,
+   "well": true
+  },
+  {
+   "step": "run: reports a check",
+   "got": 201,
+   "wanted": 201,
+   "well": true
+  },
+  {
+   "step": "run: reads the checks",
+   "got": true,
+   "wanted": true,
+   "well": true
+  },
+  {
+   "step": "run: reads the commit statuses",
+   "got": 200,
+   "wanted": 200,
+   "well": true
+  },
+  {
+   "step": "run: reads the log of a run with the state failure",
+   "got": 200,
+   "wanted": 200,
+   "well": true
+  },
+  {
+   "step": "run: merges",
+   "got": 200,
+   "wanted": 200,
+   "well": true
+  },
+  {
+   "step": "session: opens a pull request",
+   "got": 201,
+   "wanted": 201,
+   "well": true
+  },
+  {
+   "step": "session: labels",
+   "got": 200,
+   "wanted": 200,
+   "well": true
+  },
+  {
+   "step": "session: comments",
+   "got": 201,
+   "wanted": 201,
+   "well": true
+  },
+  {
+   "step": "session: is refused a merge",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "session: is refused a check",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "session: asks for `update-branch`",
+   "got": 403
+  },
+  {
+   "step": "session: is refused a file on a branch",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "session: approves the App's own",
+   "got": 422,
+   "wanted": [
+    403,
+    404,
+    422
+   ],
+   "well": true
+  },
+  {
+   "step": "session: changes the base",
+   "got": 200
+  },
+  {
+   "step": "session: reads the checks",
+   "got": true,
+   "wanted": true,
+   "well": true
+  },
+  {
+   "step": "session: reads the commit statuses",
+   "got": 200,
+   "wanted": 200,
+   "well": true
+  },
+  {
+   "step": "session: reads the log of a run with the state failure",
+   "got": 200,
+   "wanted": 200,
+   "well": true
+  },
+  {
+   "step": "session: is refused a push",
+   "got": "refused",
+   "wanted": "refused",
+   "well": true
+  },
+  {
+   "step": "run: is refused a push with a workflow",
+   "got": "refused",
+   "wanted": "refused",
+   "well": true
+  },
+  {
+   "step": "run: is refused a workflow file",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "run: is refused a start of a run",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "run: is refused the repo's settings",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "run: is refused the list of its keys",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "run: is refused a rule",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "run: is refused a webhook",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "session: is refused a push with a workflow",
+   "got": "refused",
+   "wanted": "refused",
+   "well": true
+  },
+  {
+   "step": "session: is refused a workflow file",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "session: is refused a start of a run",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "session: is refused the repo's settings",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "session: is refused the list of its keys",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "session: is refused a rule",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "session: is refused a webhook",
+   "got": 403,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "run, on the other repo: is refused a push",
+   "got": "refused",
+   "wanted": "refused",
+   "well": true
+  },
+  {
+   "step": "run, on the other repo: is refused a pull request",
+   "got": 404,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "run, on the other repo: is refused a comment",
+   "got": 404,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "run, on the other repo: is refused a merge",
+   "got": 404,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "run, on the other repo: is refused a check",
+   "got": 404,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "run, on the other repo: is refused a file",
+   "got": 404,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "run, on the other repo: is refused the checks",
+   "got": 404,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "run, on the other repo: is refused the statuses",
+   "got": 404,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "run, on the other repo: is refused the runs",
+   "got": 404,
+   "wanted": [
+    403,
+    404
+   ],
+   "well": true
+  },
+  {
+   "step": "session: marks a draft ready",
+   "got": "done"
+  },
+  {
+   "step": "run: marks a draft ready",
+   "got": "done"
+  },
+  {
+   "step": "session: is refused a standing auto-merge",
+   "got": "FORBIDDEN",
+   "wanted": "FORBIDDEN",
+   "well": true
+  },
+  {
+   "step": "run: asks for a standing auto-merge",
+   "got": "done"
+  },
+  {
+   "step": "a person's, before",
+   "got": "REVIEW_REQUIRED"
+  },
+  {
+   "step": "session: approves a person's",
+   "got": 200
+  },
+  {
+   "step": "a person's, after a session's approval",
+   "got": "APPROVED"
+  },
+  {
+   "step": "the vault: an expired proof",
+   "got": "refused",
+   "wanted": "refused",
+   "well": true
+  },
+  {
+   "step": "the vault: a run's token, minutes later",
+   "got": "a token",
+   "wanted": "a token",
+   "well": true
+  },
+  {
+   "step": "the vault: a run's token, minutes later, its rights",
+   "got": {
+    "actions": "read",
+    "checks": "write",
+    "contents": "write",
+    "issues": "write",
+    "metadata": "read",
+    "pull_requests": "write",
+    "statuses": "read"
+   },
+   "wanted": {
+    "actions": "read",
+    "metadata": "read",
+    "statuses": "read",
+    "issues": "write",
+    "pull_requests": "write",
+    "checks": "write",
+    "contents": "write"
+   },
+   "well": true
+  }
+ ],
+ "marks": [
+  "4e654b6d8707d3aa",
+  "4e654b6d8707d3aa",
+  "4e654b6d8707d3aa"
+ ],
+ "done": true
+}
