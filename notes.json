@@ -1,0 +1,27 @@
+{
+ "case": "person",
+ "part": "attach",
+ "commit": "de4727bcac57300da497ff97e6d8cf4c0cacda0b",
+ "steps": [
+  {
+   "step": "a runner is let in",
+   "got": 201,
+   "wanted": 201,
+   "well": true
+  },
+  {
+   "step": "the runner ran its job",
+   "got": [
+    0,
+    true
+   ],
+   "wanted": [
+    0,
+    true
+   ],
+   "well": true
+  }
+ ],
+ "marks": [],
+ "done": true
+}
