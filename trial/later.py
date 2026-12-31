@@ -24,7 +24,7 @@ from http.client import HTTPException
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from acts import push
+from acts import Acts, push
 from base import RUN, SESSION, Answer, Job, github
 from job import LEFT, attach, noted
 
@@ -134,6 +134,23 @@ def unlisted(job: Job) -> None:
     """Ask from a repo that is not on the vault's list, with nothing else amiss."""
     until(job, "same")
     refuses(job, "the repo not on the list")
+
+
+def off(job: Job) -> None:
+    """Ask while the vault's key is switched off, with nothing else amiss."""
+    until(job, "same")
+    refuses(job, "the vault's key switched off")
+
+
+def person(job: Job) -> None:
+    """Try what each token may do on the owner's own pull request."""
+    run = job.token(RUN, "a run's token")
+    session = job.token(SESSION, "a session's token")
+    try:
+        Acts(job, run, session).on_a_person_s()
+    finally:
+        for token in (run, session):
+            github(token, "DELETE", "installation/token")
 
 
 def file(job: Job) -> None:
@@ -352,6 +369,8 @@ WORKS: dict[str, tuple[Callable[[Job], None], Callable[[Job], None]]] = {
     "limit": (goes_on, asks_on),
     "outage": (outlives, nothing),
     "unlisted": (unlisted, nothing),
+    "off": (off, nothing),
+    "person": (person, nothing),
 }
 
 

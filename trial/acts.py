@@ -260,18 +260,52 @@ class Acts:
         note("run: asks for a standing auto-merge", self._change(self.run, stand, node))
         self._approves()
 
-    def _approves(self) -> None:
-        """See whether a session's approval of a person's pull request counts."""
+    def on_a_person_s(self) -> None:
+        """Try on a person's pull request what was tried on the App's own alone.
+
+        It is left as it was, or a step says that it is not.
+        """
+        if not (theirs := self._person_s()):
+            return
+        note, node = self.job.note, str(theirs["node_id"])
+        pull = f"/pulls/{theirs['number']}"
+        note("it is no draft before", not theirs["draft"], wanted=True)
+        note("its base before", theirs["base"]["ref"], HELD)
+        draft = "convertPullRequestToDraft(input: {pullRequestId: $id})"
+        ready = "markPullRequestReadyForReview(input: {pullRequestId: $id})"
+        note(
+            "session: makes a person's a draft", self._change(self.session, draft, node)
+        )
+        note("session: marks a person's ready", self._change(self.session, ready, node))
+        for base in ("main", HELD):
+            came = self._session("PATCH", pull, {"base": base})
+            note(f"session: changes a person's base to {base}", came.status)
+        came = self._run("POST", f"{pull}/reviews", {"event": "APPROVE"})
+        note("run: approves a person's", came.status)
+        if review := came.said.get("id"):
+            gone = f"{pull}/reviews/{review}/dismissals"
+            came = self._session("PUT", gone, {"message": "the trial's own"})
+            note("session: dismisses a review", came.status)
+        after = self._session("GET", pull).said
+        note("it is no draft after", not after["draft"], wanted=True)
+        note("its base after", after["base"]["ref"], HELD)
+
+    def _person_s(self) -> dict[str, Any]:
+        """Give the pull request that the owner's paste opened, once it is there."""
         owner = self.job.repo.split("/")[0]
         asked = f"{self.at}/pulls?state=open&head={owner}:{PERSON}"
         for _ in range(12):
             if found := github(self.session, "GET", asked).listed:
-                break
+                return found[0]
             time.sleep(10)
-        else:
-            self.job.note("a person's pull request is there", got=False, wanted=True)
+        self.job.note("a person's pull request is there", got=False, wanted=True)
+        return {}
+
+    def _approves(self) -> None:
+        """See whether a session's approval of a person's pull request counts."""
+        if not (theirs := self._person_s()):
             return
-        node, number = str(found[0]["node_id"]), found[0]["number"]
+        node, number = str(theirs["node_id"]), theirs["number"]
         self.job.note("a person's, before", self._decided(node))
         form = {"event": "APPROVE"}
         came = self._session("POST", f"/pulls/{number}/reviews", form)
