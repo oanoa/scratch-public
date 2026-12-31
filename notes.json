@@ -1,0 +1,113 @@
+{
+ "case": "person",
+ "part": "work",
+ "commit": "de4727bcac57300da497ff97e6d8cf4c0cacda0b",
+ "steps": [
+  {
+   "step": "the vault: a run's token",
+   "got": "a token",
+   "wanted": "a token",
+   "well": true
+  },
+  {
+   "step": "the vault: a run's token, its rights",
+   "got": {
+    "actions": "read",
+    "checks": "write",
+    "contents": "write",
+    "issues": "write",
+    "metadata": "read",
+    "pull_requests": "write",
+    "statuses": "read"
+   },
+   "wanted": {
+    "actions": "read",
+    "metadata": "read",
+    "statuses": "read",
+    "issues": "write",
+    "pull_requests": "write",
+    "checks": "write",
+    "contents": "write"
+   },
+   "well": true
+  },
+  {
+   "step": "the vault: a session's token",
+   "got": "a token",
+   "wanted": "a token",
+   "well": true
+  },
+  {
+   "step": "the vault: a session's token, its rights",
+   "got": {
+    "actions": "read",
+    "checks": "read",
+    "contents": "read",
+    "issues": "write",
+    "metadata": "read",
+    "pull_requests": "write",
+    "statuses": "read"
+   },
+   "wanted": {
+    "actions": "read",
+    "metadata": "read",
+    "statuses": "read",
+    "issues": "write",
+    "pull_requests": "write",
+    "checks": "read",
+    "contents": "read"
+   },
+   "well": true
+  },
+  {
+   "step": "it is no draft before",
+   "got": true,
+   "wanted": true,
+   "well": true
+  },
+  {
+   "step": "its base before",
+   "got": "trial/held",
+   "wanted": "trial/held",
+   "well": true
+  },
+  {
+   "step": "session: makes a person's a draft",
+   "got": "FORBIDDEN"
+  },
+  {
+   "step": "session: marks a person's ready",
+   "got": "FORBIDDEN"
+  },
+  {
+   "step": "session: changes a person's base to main",
+   "got": 200
+  },
+  {
+   "step": "session: changes a person's base to trial/held",
+   "got": 200
+  },
+  {
+   "step": "run: approves a person's",
+   "got": 200
+  },
+  {
+   "step": "session: dismisses a review",
+   "got": 200
+  },
+  {
+   "step": "it is no draft after",
+   "got": true,
+   "wanted": true,
+   "well": true
+  },
+  {
+   "step": "its base after",
+   "got": "trial/held",
+   "wanted": "trial/held",
+   "well": true
+  }
+ ],
+ "marks": [],
+ "done": true
+}
