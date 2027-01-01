@@ -1,0 +1,15 @@
+{
+ "case": "off",
+ "part": "name",
+ "commit": "6feff21cb06208d1a1dc65f9438851e662517323",
+ "steps": [
+  {
+   "step": "the repo has its own name",
+   "got": 200,
+   "wanted": 200,
+   "well": true
+  }
+ ],
+ "marks": [],
+ "done": true
+}
