@@ -1,0 +1,37 @@
+{
+ "case": "once",
+ "part": "work",
+ "commit": "76e761797d55e026393b68fdfa1d51b7e5ba6c63",
+ "steps": [
+  {
+   "step": "the vault: a run's token, attempt 2, the file the same",
+   "got": "a token",
+   "wanted": "a token",
+   "well": true
+  },
+  {
+   "step": "the vault: a run's token, attempt 2, the file the same, its rights",
+   "got": {
+    "actions": "read",
+    "checks": "write",
+    "contents": "write",
+    "issues": "write",
+    "metadata": "read",
+    "pull_requests": "write",
+    "statuses": "read"
+   },
+   "wanted": {
+    "actions": "read",
+    "metadata": "read",
+    "statuses": "read",
+    "issues": "write",
+    "pull_requests": "write",
+    "checks": "write",
+    "contents": "write"
+   },
+   "well": true
+  }
+ ],
+ "marks": [],
+ "done": true
+}
