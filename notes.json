@@ -1,0 +1,24 @@
+{
+ "case": "off",
+ "part": "work",
+ "commit": "6feff21cb06208d1a1dc65f9438851e662517323",
+ "steps": [
+  {
+   "step": "the vault: a run's token, the vault's key switched off",
+   "got": "refused",
+   "wanted": "refused",
+   "well": true
+  },
+  {
+   "step": "the vault: a session's token, the vault's key switched off",
+   "got": "refused",
+   "wanted": "refused",
+   "well": true
+  }
+ ],
+ "marks": [
+  "4e654b6d8707d3aa",
+  "4e654b6d8707d3aa"
+ ],
+ "done": true
+}
